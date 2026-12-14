@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cas d'implantation commerciale",
+  "type": "object",
+  "required": [
+    "enseigne",
+    "ville",
+    "date_analyse",
+    "verdict",
+    "presence",
+    "confiance",
+    "sources"
+  ],
+  "properties": {
+    "enseigne": {
+      "type": "string"
+    },
+    "ville": {
+      "type": "string"
+    },
+    "secteur": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_analyse": {
+      "type": "string",
+      "format": "date"
+    },
+    "verdict": {
+      "enum": [
+        "APPROCHER",
+        "SURVEILLER",
+        "ÉCARTER",
+        "INFORMATIONS INSUFFISANTES"
+      ]
+    },
+    "presence": {
+      "enum": [
+        "PRÉSENT",
+        "ABSENT CONFIRMÉ",
+        "SOUS-DESSERVI",
+        "OUVERTURE ANNONCÉE",
+        "INCONNU"
+      ]
+    },
+    "expansion": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "INCONNU"
+      ]
+    },
+    "score_commercial": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_locatif": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "confiance": {
+      "enum": [
+        "élevée",
+        "modérée",
+        "faible",
+        "inconnue"
+      ]
+    },
+    "signataire_bail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "garantie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "date_consultation"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "date_consultation": {
+            "type": "string",
+            "format": "date"
+          },
+          "fait": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
